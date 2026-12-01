@@ -1,7 +1,18 @@
 import { StyleSheet, Text, View, Image } from 'react-native';
-import FindProduct from './components/FindProduct.jsx';
+import AddProduct from './components/AddProduct.jsx';
+import { useState } from 'react';
+
 import icon from './assets/icon.jpg';
+
 export default function App() {
+  const [products, setProducts] = useState([]);
+
+  const newProduct = (data) => {
+    // craete a copy of the array, and add new item to it
+    const tmp = [...products, data];
+    setProducts(tmp);
+  }
+
   return (
     <View style={styles.container}>
       <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
@@ -26,7 +37,7 @@ export default function App() {
           source={icon}
         />
       </View>
-      <FindProduct />
+      <AddProduct products={products} newProduct={newProduct} />
     </View>
   );
 }
