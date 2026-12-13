@@ -1,6 +1,7 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { StyleSheet, Text, View, Image, Pressable, Button } from 'react-native';
+import { StyleSheet } from 'react-native';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AddProductScreen from './screens/AddProduct';
 import MainScreen from './screens/MainScreen'
 import ProductsListScreen from './screens/ProductsList'
@@ -11,7 +12,17 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Main">
-        <Stack.Screen name="Main" component={MainScreen} />
+        <Stack.Screen
+          name="Main"
+          component={MainScreen}
+          options={{
+            animation: 'slide_from_bottom',
+            title: "Store Front",
+            headerTitleStyle: { fontSize: 18, color: '#5585f6' },
+            headerRight: () => (<MaterialCommunityIcons style={{ marginRight: 20 }} name="basket-plus-outline" size={24} color="#a51133" />),
+
+          }}
+        />
         <Stack.Screen name="AddProduct" component={AddProductScreen} />
         <Stack.Screen name="ProductsList" component={ProductsListScreen} />
       </Stack.Navigator>

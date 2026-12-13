@@ -21,6 +21,28 @@ const MainScreen = () => {
                 title="Products List"
                 onPress={() => nav.navigate("ProductsList")}
             />
+
+            {
+                nav.canGoBack() ? <Button
+                    title="<- Back"
+                    onPress={() => nav.goBack()}
+                /> : null
+            }
+
+            <View style={{ margin: 5, borderWidth: 2, borderColor: '#a1a1a1', rowGap: 10 }}>
+                <Button
+                    title="Electronics"
+                    onPress={() => nav.navigate("ProductsList", { categroy: 'Electronics' })}
+                />
+                <Button
+                    title="Clothing"
+                    onPress={() => nav.navigate("ProductsList", { categroy: 'Clothing' })}
+                />
+                <Button
+                    title="Toys"
+                    onPress={() => nav.navigate("ProductsList", { categroy: 'Toys' })}
+                />
+            </View>
         </View>
     )
 }
