@@ -1,115 +1,414 @@
+
 import { useNavigation } from "@react-navigation/native";
-import { StyleSheet, ScrollView, Text, View, Image, Pressable, Button } from 'react-native';
+
+import {
+  StyleSheet,
+  ScrollView,
+  Text,
+  View,
+  Image,
+  Pressable
+} from 'react-native';
+
 import AntDesign from '@expo/vector-icons/AntDesign';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import icon from '../assets/icon.jpg';
 
 const MainScreen = () => {
+
   const nav = useNavigation();
 
+  const categories = [
+    {
+      name: 'Electronics',
+      icon: 'laptop',
+      color: '#E9E3FF',
+      iconColor: '#7657E8'
+    },
+    {
+      name: 'Clothing',
+      icon: 'tshirt-crew',
+      color: '#FFE9ED',
+      iconColor: '#E75B83'
+    },
+    {
+      name: 'Toys',
+      icon: 'teddy-bear',
+      color: '#FFF0D9',
+      iconColor: '#E8A23A'
+    }
+  ];
+
   return (
-    <View style={styles.container}>
-      <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+
+      {/* Header */}
+
+      <View style={styles.header}>
+
         <Pressable
-          onPress={() => {
-            console.log('You clicked the Image!');
-          }}>
-          <Image
-            style={{
-              width: 50,
-              height: 50,
-            }}
-            resizeMode="cover" // contain, repeat, stretch
-            source={{
-              uri: 'https://www.shutterstock.com/image-vector/vector-modern-flat-app-icon-260nw-350381579.jpg',
-            }}
+          onPress={() => console.log('Logo clicked')}
+          style={styles.logoBox}
+        >
+          <MaterialCommunityIcons
+            name="store"
+            size={30}
+            color="#FFFFFF"
           />
         </Pressable>
-        <Text style={styles.title}>Store App</Text>
-        <Image
-          style={{
-            width: 50,
-            height: 50,
-            borderRadius: '50%',
-          }}
-          resizeMode="contain"
-          source={icon}
-        />
+
+        <View style={styles.headerText}>
+          <Text style={styles.welcome}>Welcome to</Text>
+          <Text style={styles.title}>Store App</Text>
+        </View>
+
+        <Image source={icon} style={styles.profile} />
+
       </View>
-      <View style={{ marginBottom: 20 }}>
+
+      {/* Welcome Banner */}
+
+      <View style={styles.banner}>
+
+        <View style={{ flex: 1 }}>
+          <Text style={styles.bannerTitle}>
+            Everything{'\n'}You Need!
+          </Text>
+
+          <Text style={styles.bannerSubtitle}>
+            Manage your products easily.
+          </Text>
+
+          <Pressable
+            style={styles.bannerButton}
+            onPress={() => nav.navigate("AddProduct")}
+          >
+            <Text style={styles.bannerButtonText}>Get Started</Text>
+            <AntDesign name="arrowright" size={16} color="#7657E8" />
+          </Pressable>
+        </View>
+
+        <MaterialCommunityIcons
+          name="shopping-outline"
+          size={95}
+          color="#D8CCFF"
+        />
+
+      </View>
+
+      {/* Quick Actions */}
+
+      <Text style={styles.sectionTitle}>Quick Actions</Text>
+
+      <View style={styles.actions}>
+
         <Pressable
-          onPress={() => {
-            console.log('You Pressed the fancy button!');
-          }}
-          style={{
-            backgroundColor: '#4499aa',
-            width: 100,
-            padding: 10,
-            borderRadius: 20,
-            borderTopColor: '#2244cc',
-            borderTopWidth: 3,
-            borderLeftColor: '#2244cc',
-            borderLeftWidth: 2,
-          }}>
-          <Text style={{ textAlign: 'center' }}>Press Me!</Text>
+          style={styles.actionCard}
+          onPress={() => nav.navigate("AddProduct")}
+        >
+          <View style={[styles.actionIcon, { backgroundColor: '#E9E3FF' }]}>
+            <MaterialCommunityIcons
+              name="plus-box"
+              size={30}
+              color="#7657E8"
+            />
+          </View>
+
+          <Text style={styles.actionTitle}>Add Product</Text>
+          <Text style={styles.actionSubtitle}>Create new item</Text>
         </Pressable>
+
+        <Pressable
+          style={styles.actionCard}
+          onPress={() => nav.navigate("ProductsList")}
+        >
+          <View style={[styles.actionIcon, { backgroundColor: '#E1F5EF' }]}>
+            <MaterialCommunityIcons
+              name="view-grid"
+              size={30}
+              color="#31A783"
+            />
+          </View>
+
+          <Text style={styles.actionTitle}>Products List</Text>
+          <Text style={styles.actionSubtitle}>Browse products</Text>
+        </Pressable>
+
       </View>
 
-      <Button
-        title="Add Product"
-        onPress={() => nav.navigate("AddProduct")}
-      />
-      <Button
-        title="Products List"
-        onPress={() => nav.navigate("ProductsList")}
-      />
+      {/* Categories */}
 
-      {
-        nav.canGoBack() ? <Button
-          title="<- Back"
-          onPress={() => nav.goBack()}
-        /> : null
-      }
-
-      <View style={{ margin: 5, borderWidth: 2, borderColor: '#a1a1a1', rowGap: 10 }}>
-        <Button
-          title="Electronics"
-          onPress={() => nav.navigate("ProductsList", { categroy: 'Electronics' })}
-        />
-        <Button
-          title="Clothing"
-          onPress={() => nav.navigate("ProductsList", { categroy: 'Clothing' })}
-        />
-        <Button
-          title="Toys"
-          onPress={() => nav.navigate("ProductsList", { categroy: 'Toys' })}
-        />
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Categories</Text>
+        <Text style={styles.seeAll}>Explore</Text>
       </View>
 
-      <ScrollView horizontal style={{ height: 40 }}>
-        <Text>
-          ✅<AntDesign name="aim" size={24} color="black" />
-          <AntDesign name="user-add" size={18} color="#ff00ff" />
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        </Text>
-      </ScrollView>
-    </View>
-  )
-}
+      {categories.map((category, index) => (
+
+        <Pressable
+          key={index}
+          style={styles.categoryCard}
+          onPress={() => nav.navigate("ProductsList", {
+            categroy: category.name
+          })}
+        >
+
+          <View style={[
+            styles.categoryIcon,
+            { backgroundColor: category.color }
+          ]}>
+            <MaterialCommunityIcons
+              name={category.icon}
+              size={27}
+              color={category.iconColor}
+            />
+          </View>
+
+          <Text style={styles.categoryName}>
+            {category.name}
+          </Text>
+
+          <AntDesign
+            name="right"
+            size={18}
+            color="#AAA5B8"
+          />
+
+        </Pressable>
+
+      ))}
+
+      {/* Extra Information */}
+
+      <View style={styles.infoCard}>
+        <MaterialCommunityIcons
+          name="lightbulb-on-outline"
+          size={25}
+          color="#E8A23A"
+        />
+
+        <View style={{ flex: 1 }}>
+          <Text style={styles.infoTitle}>Store Tip</Text>
+          <Text style={styles.infoText}>
+            Keep your product descriptions clear and updated!
+          </Text>
+        </View>
+      </View>
+
+      {nav.canGoBack() && (
+        <Pressable style={styles.backButton} onPress={() => nav.goBack()}>
+          <AntDesign name="arrowleft" size={18} color="#7657E8" />
+          <Text style={styles.backText}>Go Back</Text>
+        </Pressable>
+      )}
+
+      <View style={{ height: 30 }} />
+
+    </ScrollView>
+  );
+};
 
 export default MainScreen;
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    justifyContent: 'flex-start',
-    backgroundColor: '#ecf0f1',
-    padding: 8,
+    backgroundColor: '#F5F4FA',
+    padding: 20
   },
+
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 25,
+    marginTop: 10
+  },
+
+  logoBox: {
+    width: 52,
+    height: 52,
+    backgroundColor: '#7657E8',
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  headerText: {
+    flex: 1,
+    marginLeft: 12
+  },
+
+  welcome: {
+    color: '#9993A9',
+    fontSize: 13
+  },
+
   title: {
-    margin: 24,
-    fontSize: 18,
+    color: '#25213D',
     fontWeight: 'bold',
-    textAlign: 'center',
+    fontSize: 22
   },
+
+  profile: {
+    width: 48,
+    height: 48,
+    borderRadius: 24
+  },
+
+  banner: {
+    backgroundColor: '#35275F',
+    borderRadius: 22,
+    padding: 22,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 30
+  },
+
+  bannerTitle: {
+    color: '#FFFFFF',
+    fontSize: 25,
+    fontWeight: 'bold',
+    lineHeight: 32
+  },
+
+  bannerSubtitle: {
+    color: '#D4CDEB',
+    fontSize: 12,
+    marginTop: 8
+  },
+
+  bannerButton: {
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    alignSelf: 'flex-start',
+    marginTop: 18
+  },
+
+  bannerButtonText: {
+    color: '#7657E8',
+    fontWeight: 'bold',
+    fontSize: 12
+  },
+
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#25213D',
+    marginBottom: 15
+  },
+
+  actions: {
+    flexDirection: 'row',
+    gap: 14,
+    marginBottom: 30
+  },
+
+  actionCard: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    padding: 15,
+    elevation: 3
+  },
+
+  actionIcon: {
+    width: 55,
+    height: 55,
+    borderRadius: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 14
+  },
+
+  actionTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#35314A'
+  },
+
+  actionSubtitle: {
+    fontSize: 11,
+    color: '#9993A9',
+    marginTop: 5
+  },
+
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+
+  seeAll: {
+    color: '#7657E8',
+    fontWeight: 'bold',
+    fontSize: 13
+  },
+
+  categoryCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 15,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+    elevation: 2
+  },
+
+  categoryIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+
+  categoryName: {
+    flex: 1,
+    marginLeft: 15,
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#35314A'
+  },
+
+  infoCard: {
+    backgroundColor: '#FFF8E9',
+    padding: 16,
+    borderRadius: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 15
+  },
+
+  infoTitle: {
+    fontWeight: 'bold',
+    color: '#493B25',
+    fontSize: 14
+  },
+
+  infoText: {
+    color: '#8D7C60',
+    fontSize: 12,
+    marginTop: 4
+  },
+
+  backButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    gap: 8
+  },
+
+  backText: {
+    color: '#7657E8',
+    fontWeight: 'bold'
+  }
+
 });
