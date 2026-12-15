@@ -1,17 +1,14 @@
-import { Button } from "react-native";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
-const AddProductScreen = () => {
-    return (
-        <View>
-            <Text>Add Product Screen</Text>
-            <Text>Add Product Screen</Text>
-            <Text>Add Product Screen</Text>
-            <Text>Add Product Screen</Text>
-            <Text>Add Product Screen</Text>
-            <Text>Add Product Screen</Text>            
-        </View>
-    )
+import AddProduct from '../components/AddProduct.jsx';
+
+const AddProductScreen = (props) => {
+
+  return (
+    <View>
+      <AddProduct newProduct={props.handleNewProduct} />
+    </View>
+  )
 }
 
 export default AddProductScreen;

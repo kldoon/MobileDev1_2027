@@ -1,5 +1,5 @@
 import { View, ScrollView, Text, TextInput, Button, StyleSheet, Image } from 'react-native';
-import AntDesign from '@expo/vector-icons/AntDesign';
+
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Checkbox } from 'expo-checkbox';
 
@@ -34,13 +34,7 @@ const FindProduct = (props) => {
     <View style={{ flex: 1 }}>
       <Text>Add New Product</Text>
       <View style={styles.inputGroup}>
-        <ScrollView horizontal style={{ height: 40 }}>
-          <Text>
-            ✅<AntDesign name="aim" size={24} color="black" />
-            <AntDesign name="user-add" size={18} color="#ff00ff" />
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-          </Text>
-        </ScrollView>
+        
         <Text><MaterialCommunityIcons name="package" size={24} color="#a51133" /> Product Name</Text>
         <TextInput
           style={styles.input}
@@ -85,22 +79,7 @@ const FindProduct = (props) => {
         />
       </View>
       <Button title="Add" onPress={handleSubmit} />
-      <ScrollView stickyHeaderIndices={[1]}>
-        <Image
-          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-          source={{
-            uri: 'https://img.magnific.com/free-vector/pastel-rainbow-coloured-watercolour-texture-background_1048-17703.jpg'
-          }} />
-        <Text style={{ backgroundColor: "#a3a3a3" }}>Name | City | Quantity | Desc</Text>
-        {
-          props.products.map((p, index) => <View key={index}>
-            <Text style={styles.item}>
-              {p.name}  |  {p.city} | {p.quantity}  | {p.desc} | {p.fastDelivery.toString()}
-            </Text>
-          </View>
-          )
-        }
-      </ScrollView>
+      
     </View>
   )
 };
@@ -116,11 +95,5 @@ const styles = StyleSheet.create({
   },
   inputGroup: {
     marginBottom: 10
-  },
-  item: {
-    margin: 5,
-    borderColor: "#a3a3a3",
-    borderWidth: 1,
-    backgroundColor: "#03e3e3e"
   }
 })

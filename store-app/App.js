@@ -5,9 +5,16 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import AddProductScreen from './screens/AddProduct';
 import MainScreen from './screens/MainScreen'
 import ProductsListScreen from './screens/ProductsList'
+import { useState } from 'react';
 
 export default function App() {
   const Stack = createStackNavigator();
+  const [products, setProducts] = useState([]);
+
+  const handleNewProduct = (data) => {
+    const tmp = [...products, data];
+    setProducts(tmp);
+  };
 
   return (
     <NavigationContainer>
@@ -23,8 +30,14 @@ export default function App() {
 
           }}
         />
-        <Stack.Screen name="AddProduct" component={AddProductScreen} />
-        <Stack.Screen name="ProductsList" component={ProductsListScreen} />
+        <Stack.Screen
+          name="AddProduct"
+          component={(props) => <AddProductScreen {...props} handleNewProduct={handleNewProduct} />}
+        />
+        <Stack.Screen
+          name="ProductsList"
+          component={(props) => <ProductsListScreen {...props} products={products} />}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
