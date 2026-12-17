@@ -1,6 +1,6 @@
 
 import { useNavigation } from "@react-navigation/native";
-
+import { useEffect, useState } from 'react';
 import {
   Text,
   View,
@@ -14,13 +14,22 @@ import AntDesign from '@expo/vector-icons/AntDesign';
 
 const ProductsListScreen = (props) => {
 
+  // const products = props.products || [];
+  const [products, setProducts] = useState(props.products || []);
+
   const nav = useNavigation();
-
   const params = props.route.params || {};
+  const selectedCategory = params.category;
 
-  const selectedCategory = params.categroy || params.category;
+  useEffect(() => {
+    // const selectedCat = params.category;
+    // const result = fetchFromDB(selectedCAt);
+    // setProduct(result || []);
+  }, []);
 
-  const products = props.products || [];
+  useEffect(() => {
+    console.log("Hi from Products list");
+  }, []);
 
   // Filter only when a category was selected.
   const filteredProducts = selectedCategory

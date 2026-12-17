@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -14,13 +14,32 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Checkbox } from 'expo-checkbox';
 
 const AddProduct = (props) => {
+
+  // This will be printed with every re-render
+  // console.log("Hi from Add Products");
+
+  useEffect(() => {
+    // This will be printed only with the frist render
+    console.log("Hi from Add Products");
+  }, []);
+
+  const [errors, setErrors] = useState({});
+
   const [data, setData] = useState({
     name: "",
     city: "",
-    quantity: "",
+    quantity: 1,
     desc: "",
     fastDelivery: false
   });
+
+  useEffect(() => {
+    console.log("Quantity has changed!");
+    if (data.quantity < 1 || data.quantity >= 100) {
+      // console.log("Quantity is invalid");
+      setErrors({ ...errors, quantity: 'Quantity is invalid' })
+    }
+  }, [data.quantity]);
 
   const handleDataChange = (value, field) => {
     setData({ ...data, [field]: value });
@@ -102,13 +121,14 @@ const AddProduct = (props) => {
           </Text>
 
           <TextInput
-            style={styles.input}
+            style={{ ...styles.input, borderColor: errors.quantity ? 'red' : '#E6E3EF' }}
             placeholder="Enter quantity"
             placeholderTextColor="#999"
             keyboardType="numeric"
             value={data.quantity}
             onChangeText={val => handleDataChange(val, "quantity")}
           />
+          {errors.quantity ? <Text style={{ color: 'red' }}>{errors.quantity}</Text> : null}
 
           <Text style={styles.label}>
             <MaterialCommunityIcons name="receipt-text" size={18} color="#7657E8" />
@@ -163,7 +183,7 @@ const AddProduct = (props) => {
         </View>
 
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardAvoidingView >
   );
 };
 
@@ -232,7 +252,8 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 12,
     fontSize: 15,
-    color: '#25213D'
+    color: '#25213D',
+    outlineWidth: 0
   },
 
   description: {

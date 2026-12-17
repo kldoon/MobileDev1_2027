@@ -27,7 +27,6 @@ export default function App() {
             title: "Store Front",
             headerTitleStyle: { fontSize: 18, color: '#5585f6' },
             headerRight: () => (<MaterialCommunityIcons style={{ marginRight: 20 }} name="basket-plus-outline" size={24} color="#a51133" />),
-
           }}
         />
         <Stack.Screen

@@ -150,7 +150,7 @@ const MainScreen = () => {
           key={index}
           style={styles.categoryCard}
           onPress={() => nav.navigate("ProductsList", {
-            categroy: category.name
+            category: category.name
           })}
         >
 
